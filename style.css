@@ -1,0 +1,460 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: sans-serif;
+  height: 100vh;
+  background: linear-gradient(to top, #0b0c10 0%, #1f2833 70%, #66fcf1 100%); 
+  animation: dayNight 25s infinite alternate;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+/* Day-Night Animation */
+@keyframes dayNight {
+  0% { background: linear-gradient(to top, #38475a 0%, #66fcf1 50%, #f4e919 100%); }
+  50%{ background: linear-gradient(to top, #1f2833 0%, #34847f 80%, #eea410 100%); }
+  100% { background: linear-gradient(to top, #0b0c10 0%, #1a1a2e 70%, #0a0a20 100%); }
+}
+/* Sun & Moon */
+.sun, .moon {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+.sun {
+  background: rgb(239, 191, 33);
+  box-shadow: 0 0 30px 10px rgb(211, 201, 11);
+  animation: sunMove 25s infinite alternate;
+  z-index: 10;
+}
+.moon {
+  background: #ccc;
+  box-shadow: 0 0 30px 5px white;
+  animation: moonMove 25s infinite alternate;
+  z-index: 10; 
+}
+@keyframes sunMove {
+  0% { top: 2%; left: 1%; opacity: 1; }
+  100% { top: 30%; left: 30%; opacity: 0; }
+}
+@keyframes moonMove {
+  0% { top: 30%; left: 30%; opacity: 0; }
+  100% { top: 2%; left: 1%; opacity: 1; }
+}
+/* Stars */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation:  twinkle 3s infinite alternate, starsVisible 25s infinite alternate;
+}
+.star:nth-child(1) { top:30%; left:10%; }
+.star:nth-child(2) { top:20%; left:5%; }
+.star:nth-child(3) { top:15%; left:25%; }
+.star:nth-child(4) { top:9%; left:55%; }
+.star:nth-child(5) { top:3%; left:5%; }
+
+.star:nth-child(6) { top:6%; left:15%; }
+.star:nth-child(7) { top:2%; left:30%; }
+.star:nth-child(8) { top:5%; left:50%; }
+.star:nth-child(9) { top:7%; right:65%; }
+.star:nth-child(10) { top:6%; right:20%;}
+
+.star:nth-child(11) { top:20%; right:2%; }
+.star:nth-child(12){ top:18%; right:50%; }
+.star:nth-child(13){ top:12%; right:40%; }
+.star:nth-child(14){ top:4%; right:10%; }
+.star:nth-child(15){ top:8%; right:5%; }
+
+@keyframes twinkle {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes starsVisible {
+  0% { opacity: 0; }
+  70% { opacity: 0.5;}
+  100% { opacity: 1; }
+}
+/* Clouds */
+.cloud {
+  position: absolute;
+  background: white;
+  width: 150px;
+  height: 70px;
+  border-radius: 50%;
+  animation: moveCloud 25s linear infinite;
+  filter: blur(8px);
+  opacity: 0.5;
+  z-index: 15;
+}
+/* Extra bubble shapes for cloud */
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.8;
+}
+.cloud::before {
+  width: 90px;
+  height: 70px;
+  top: -30px;
+  left: 0px;
+}
+.cloud::after {
+  width: 90px;
+  height: 70px;
+  top: 15px;
+  left: 80px;
+}
+.cloud-1 {
+  animation-delay: 0s;
+  top: 50px;
+}
+.cloud-2 {
+  animation-delay: 5s;
+  top: 70px;
+}
+/* Animation */
+@keyframes moveCloud {
+  0% { left: -200px; }
+  100% { left: 100vw; }
+}
+/* Buildings */
+.building {
+  margin: 0 5px;
+  background: #2e2e3a;
+  border-radius: 4px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.7);
+  position: relative;
+  z-index: 11;
+}
+.tall{
+  height: 85vh;
+  width: 8vw;
+}
+.medium{
+  height: 75vh;
+  width: 8vw;
+}
+.small{
+  height: 65vh;
+  width: 8vw;
+}
+.high{
+  height: 90vh;
+  width: 8vw;
+}
+/* Windows */
+.window {
+  border: 0.2px solid;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  background: #cbb26b;
+  opacity: 0.85;
+  animation: blink 3s infinite;
+}
+@keyframes blink {
+  0%, 50%, 100% { opacity: 0.3; }
+  25%, 75% { opacity: 1; }
+}
+/* Street Light Pole */
+.street-light {
+  position: absolute;
+  bottom: 50px; /* Road ke upar */
+  width: 10px;
+  height: 120px;
+  background: #2b2b2b;
+  border-radius: 4px;
+  z-index: 15;
+}
+.light1 { left: 10%; }
+.light2 { left: 30%; }
+.light3 { left: 50%; }
+.light4 { left: 70%; }
+.light5 { left: 90%; }
+/* Light Head (Bulb Cap) */
+.street-light::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -10px;
+  width: 30px;
+  height: 15px;
+  background: #1a1a1a;
+  border-radius: 5px 5px 0 0;
+}
+/* Yellow Light Glow */
+.street-light::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 60px 30px rgb(247, 181, 1);
+  animation: glow 2s ease-in-out infinite alternate, lightOff 25s infinite alternate; /* Day-Night Control */
+}
+/* Night glow flickering */
+@keyframes glow {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+/* Day-Night Light On/Off */
+@keyframes lightOff {
+  0% { opacity: 0; }
+  80% { opacity: 0.8; } 
+  100% { opacity: 1; } 
+}
+/* Tree Trunk */
+.tree {
+  position: absolute;
+  bottom: 0;
+  width: 3vw;
+  height: 25vh;
+  background: #8B4513;
+  border-radius: 8px;
+  z-index: 12;
+}
+.tree::before {
+  content: "";
+  position: absolute;
+  bottom: 160px;
+  left: -50px;
+  width: 10vw;
+  height: 40vh;
+  background: linear-gradient(to top, #02672c, #049440);
+  border-radius: 100%;
+  box-shadow: 0 0 15px 0.5px #1e8449;
+}
+.tree-1 { left: 5%; }
+.tree-2 { left: 16%; }
+.tree-3 { left: 81%; }
+.tree-4 { left: 92%; }
+
+.fruit {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: red;
+    border-radius: 50%;
+    box-shadow: 0 0 5px 2px rgba(255,0,0,0.6);
+}
+.fruit-1 { left: -20px; bottom: 260px; }
+.fruit-2 { left: 60px; bottom: 300px; }
+.fruit-3 { left: 40px; bottom: 200px; }
+.fruit-4 { left: 10px; bottom: 400px; }
+
+/* Cars */
+.car {
+  position: absolute;
+  width: 3vw;
+  height: 3vh;
+  border-radius: 5px;
+  z-index: 14;
+}
+/* Headlight */
+.car::before {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: 6px;
+  width: 15px;
+  height: 8px;
+  background: rgba(255, 255, 100, 0.5);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+/* LEFT ROAD: cars move Left → Right */
+.car-left {
+  bottom: 15px;
+  animation: moveRight 5s linear infinite;
+}
+/* RIGHT ROAD: cars move Right → Left */
+.car-right {
+  bottom: 75px;
+  animation: moveLeft 5s linear infinite;
+}
+.car-right::before {
+  right: auto;
+  left: -12px;
+}
+/* Animations */
+@keyframes moveRight {
+  0% { left: -60px; }
+  100% { left: 100vw; }
+}
+@keyframes moveLeft {
+  0% { left: 100vw; }
+  100% { left: -60px; }
+}
+.car-red    { 
+  background: red;
+  animation-delay: 0s;
+}
+.car-blue   { 
+  background: blue; 
+  animation-delay: 1s; 
+}
+.car-yellow { 
+  background: yellow; 
+  animation-delay: 2s;
+}
+.car-pink   { 
+  background: rgb(227, 12, 163); 
+  animation-delay: 0s; 
+}
+.car-purple { 
+  background: rgb(104, 104, 204); 
+  animation-delay: 1s; 
+}
+.car-violet { 
+  background: rgb(182, 7, 225); 
+  animation-delay: 2s;
+}
+/* Road Style */
+.road {
+  position: absolute;
+  width: 100%;
+  height: 50px;
+  background: #333;
+  z-index: 13;
+}
+.left-road {
+  bottom: 0;
+}
+.right-road {
+  bottom: 55px;
+}
+.whiteline {
+  position: absolute;
+  width: 100%;
+  height: 5px;
+  background: white;
+  bottom: 50px;
+  z-index: 14;
+  box-shadow: 0 0 20px 10px #525e58;
+}
+
+@media (max-width: 994px) {
+
+  /* SUN & MOON */
+  .sun, .moon {
+    width: 35px;
+    height: 35px;
+  }
+  /* CLOUDS */
+  .cloud {
+    width: 80px;
+    height: 40px;
+    filter: blur(5px);
+  }
+  .cloud::before,
+  .cloud::after {
+    width: 50px;
+    height: 40px;
+  }
+  /* BUILDINGS */
+  .building {
+    padding: 6px;
+    gap: 4px;
+  }
+  .tall   { height: 60vh; width: 12vw; }
+  .medium { height: 50vh; width: 12vw; }
+  .small  { height: 40vh; width: 12vw; }
+  .high   { height: 65vh; width: 12vw; }
+
+  /* WINDOWS */
+  .window {
+    width: 10px;
+    height: 10px;
+  }
+  /* TREES */
+  .tree {
+    width: 15px;
+    height: 120px;
+  }
+  .tree::before {
+    width: 60px;
+    height: 120px;
+    left: -20px;
+    bottom: 80px;
+  }
+  /* FRUITS (optional small) */
+  .fruit {
+    display: none;
+  }
+  /* STREET LIGHT */
+  .street-light {
+    width: 6px;
+    height: 80px;
+    bottom: 40px;
+  }
+  .street-light::before {
+    width: 20px;
+    height: 10px;
+    left: -7px;
+  }
+  /* LIGHT GLOW */
+  .street-light::after {
+    box-shadow: 0 0 30px 15px rgb(247, 181, 1);
+  }
+  /* ROAD */
+  .road {
+    height: 30px;
+  }
+  .right-road {
+    bottom: 35px;
+  }
+  .whiteline {
+    height: 3px;
+    bottom: 30px;
+  }
+  /* CARS */
+  .car {
+    width: 20px;
+    height: 10px;
+  }
+  .car-left {
+    bottom: 10px;
+  }
+  .car-right {
+    bottom: 45px;
+  }
+  /* HEADLIGHT */
+  .car::before {
+    width: 8px;
+    height: 5px;
+  }
+  /* STARS (slightly bigger for visibility) */
+  .star {
+    width: 3px;
+    height: 3px;
+  }
+}
